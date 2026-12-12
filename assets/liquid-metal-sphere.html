@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>液态金属球</title>
+<meta name="claude:search" content="一个实时渲染的 3D 液态金属圆球，表面像镓铟合金一样缓慢流动起伏，带镜面反射、环形轨道线和粒子，整体是深色科技风。可以拖动旋转、悬停或点击激起涟漪，并用滑块调节流动幅度、频率、流速和粗糙度，切换银色、冷蓝、暗金、黑铬等材质。类似 WebGL 着色器演示或科幻界面里的金属球体。">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<style>
+:root{color-scheme:dark;--bg:#04070b;--ink:#e6eef5;--dim:#8796a3;--ac:#5fe3ff;--line:rgba(95,227,255,.28)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Space Grotesk","PingFang SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;overflow:hidden}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+
+<style>
+html,body { margin:0; width:100%; height:100%; overflow:hidden; background:transparent!important; }
+body::before,body::after,header,#panel,#read,.c,#show,#load {display:none!important}
+#cv {display:block;position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+#cv.drag {cursor:grabbing}
+</style>
+</head>
+<body>
+<style>
+#bg{position:fixed;inset:0;background:radial-gradient(circle at 50% 48%,rgba(60,170,220,.16),transparent 40%),radial-gradient(ellipse at 50% 115%,rgba(40,90,160,.28),transparent 55%)}
+#grid{position:fixed;inset:0;background-image:linear-gradient(rgba(95,227,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(95,227,255,.06) 1px,transparent 1px);background-size:48px 48px;background-position:center;-webkit-mask-image:radial-gradient(circle at 50% 50%,#000 8%,transparent 60%);mask-image:radial-gradient(circle at 50% 50%,#000 8%,transparent 60%)}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+canvas.drag{cursor:grabbing}
+.c{position:fixed;width:22px;height:22px;border:1px solid var(--ac);opacity:.55;pointer-events:none;transition:opacity .4s}
+.tl{top:16px;left:16px;border-right:0;border-bottom:0}.tr{top:16px;right:16px;border-left:0;border-bottom:0}
+.bl{bottom:16px;left:16px;border-right:0;border-top:0}.br{bottom:16px;right:16px;border-left:0;border-top:0}
+header{position:fixed;top:30px;left:34px;pointer-events:none;transition:opacity .4s}
+h1{font-size:clamp(28px,4vw,42px);line-height:1.05;margin:0;font-weight:600;letter-spacing:-.01em}
+header p{margin:8px 0 0;color:var(--dim);font-size:14px}
+#read{position:fixed;top:34px;right:34px;text-align:right;font-size:13px;color:var(--dim);line-height:1.75;font-variant-numeric:tabular-nums;pointer-events:none;transition:opacity .4s}
+#read b{color:var(--ink);font-weight:500;display:inline-block;min-width:3.2em}
+#load{position:fixed;inset:0;display:grid;place-items:center;color:var(--dim);font-size:14px;pointer-events:none}
+@media(max-width:640px){header{top:26px;left:26px}#read{display:none}}
+</style>
+<div id="bg"></div><div id="grid"></div>
+<canvas id="cv" aria-label="可拖动旋转的液态金属球"></canvas>
+<div class="c tl"></div><div class="c tr"></div><div class="c bl"></div><div class="c br"></div>
+<header><h1>液态金属</h1><p>Ga–In 共晶 · 实时 WebGL 渲染</p></header>
+<div id="read">幅度 <b id="rA"></b><br>频率 <b id="rF"></b><br>流速 <b id="rS"></b><br>顶点 <b id="rV"></b><br>帧率 <b id="rP"></b></div>
+<div id="load">正在加载渲染引擎…</div>
+
+<style>
+#panel{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);width:min(900px,calc(100% - 32px));display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;justify-content:center;padding:10px 18px 12px;background:rgba(8,14,20,.62);border:1px solid var(--line);border-radius:14px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:opacity .4s}
+label{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--dim)}
+input[type=range]{width:110px;height:40px;accent-color:var(--ac);cursor:pointer}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+button{font:inherit;font-size:13px;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:9px;min-height:40px;padding:0 13px;cursor:pointer}
+button:hover{border-color:var(--ac)}
+button[aria-pressed=true]{border-color:var(--ac);color:var(--ac);background:rgba(95,227,255,.09)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+#tip{flex-basis:100%;text-align:center;margin:2px 0 0;font-size:13px;color:var(--dim)}
+#show{position:fixed;right:20px;bottom:20px;opacity:0;pointer-events:none;background:rgba(8,14,20,.5)}
+body.clean #panel,body.clean header,body.clean #read,body.clean .c{opacity:0;pointer-events:none}
+body.clean #show{opacity:.5;pointer-events:auto}
+@media(max-width:640px){#panel{bottom:12px;gap:2px 14px;padding:8px 12px 10px}input[type=range]{width:90px}}
+</style>
+<div id="panel">
+  <div class="seg" id="presets" role="group" aria-label="材质"></div>
+  <label>幅度 <input id="amp" type="range" min="0" max="0.4" step="0.01" value="0.13"></label>
+  <label>频率 <input id="freq" type="range" min="0.4" max="3" step="0.05" value="1.1"></label>
+  <label>流速 <input id="spd" type="range" min="0" max="2" step="0.05" value="1"></label>
+  <label>粗糙度 <input id="rough" type="range" min="0" max="0.5" step="0.01" value="0.12"></label>
+  <div class="seg"><button id="pause" aria-pressed="false">暂停</button><button id="hide">隐藏界面</button></div>
+  <p id="tip">拖动旋转 · 悬停或点击激起涟漪 · 空格暂停 · H 隐藏界面（方便截图）</p>
+</div>
+<button id="show">显示界面</button>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+if(!window.THREE){$('load').textContent='渲染引擎加载失败，请刷新重试';}
+else{
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cv=$('cv');
+const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:'high-performance'});
+R.setPixelRatio(Math.min(devicePixelRatio,2));
+R.outputEncoding=THREE.sRGBEncoding;
+R.toneMapping=THREE.ACESFilmicToneMapping;
+R.toneMappingExposure=1.05;
+const scene=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(32,1,0.1,100);
+
+// ---------- studio environment (reflections), painted as an equirect map ----------
+const ec=document.createElement('canvas');ec.width=2048;ec.height=1024;
+const x=ec.getContext('2d'),W=2048,H=1024;
+let g=x.createLinearGradient(0,0,0,H);
+g.addColorStop(0,'#6a7a8e');g.addColorStop(0.25,'#334050');g.addColorStop(0.44,'#151e29');g.addColorStop(0.5,'#0b1a22');g.addColorStop(0.58,'#060b10');g.addColorStop(0.8,'#1b2531');g.addColorStop(1,'#3a4757');
+x.fillStyle=g;x.fillRect(0,0,W,H);
+x.filter='blur(6px)';
+const box=(cx,cy,w,h,c)=>{x.fillStyle=c;x.fillRect(cx-w/2,cy-h/2,w,h);};
+box(W/2,40,W,90,'#ffffff');               // overhead softbox
+box(W*0.12,430,46,420,'#ffffff');         // tall white strip
+box(W*0.40,470,30,360,'#7fe9ff');         // cyan strip
+box(W*0.63,330,150,130,'#ffffff');        // key light
+box(W*0.86,480,26,380,'#9fd8ff');         // rim strip
+box(W*0.27,600,260,26,'#3f7dff');         // low blue bar
+box(W*0.70,800,520,60,'#c9d6e4');         // floor bounce
+box(W*0.05,760,300,40,'#5fbfff');
+x.filter='blur(2px)';
+box(W/2,H*0.53,W,5,'#6fdcff');            // horizon line
+x.filter='none';
+const etex=new THREE.CanvasTexture(ec);etex.mapping=THREE.EquirectangularReflectionMapping;etex.encoding=THREE.sRGBEncoding;
+const pm=new THREE.PMREMGenerator(R);
+const envTex=pm.fromEquirectangular(etex).texture;
+
+// ---------- liquid metal material ----------
+const U={uTime:{value:0},uAmp:{value:0.13},uFreq:{value:1.1},uPS:{value:0},uPtr:{value:new THREE.Vector3(0,0,1)},uRim:{value:new THREE.Color(0.25,0.8,1)}};
+const NOISE=`
+uniform float uTime;uniform float uAmp;uniform float uFreq;uniform float uPS;uniform vec3 uPtr;
+vec3 m289(vec3 x){return x-floor(x*(1.0/289.0))*289.0;}
+vec4 m289(vec4 x){return x-floor(x*(1.0/289.0))*289.0;}
+vec4 perm(vec4 x){return m289(((x*34.0)+1.0)*x);}
+vec4 tis(vec4 r){return 1.79284291400159-0.85373472095314*r;}
+float snoise(vec3 v){
+ const vec2 C=vec2(1.0/6.0,1.0/3.0);const vec4 D=vec4(0.0,0.5,1.0,2.0);
+ vec3 i=floor(v+dot(v,C.yyy));vec3 x0=v-i+dot(i,C.xxx);
+ vec3 g=step(x0.yzx,x0.xyz);vec3 l=1.0-g;vec3 i1=min(g.xyz,l.zxy);vec3 i2=max(g.xyz,l.zxy);
+ vec3 x1=x0-i1+C.xxx;vec3 x2=x0-i2+C.yyy;vec3 x3=x0-D.yyy;
+ i=m289(i);
+ vec4 p=perm(perm(perm(i.z+vec4(0.0,i1.z,i2.z,1.0))+i.y+vec4(0.0,i1.y,i2.y,1.0))+i.x+vec4(0.0,i1.x,i2.x,1.0));
+ float n_=0.142857142857;vec3 ns=n_*D.wyz-D.xzx;
+ vec4 j=p-49.0*floor(p*ns.z*ns.z);vec4 x_=floor(j*ns.z);vec4 y_=floor(j-7.0*x_);
+ vec4 x=x_*ns.x+ns.yyyy;vec4 y=y_*ns.x+ns.yyyy;vec4 h=1.0-abs(x)-abs(y);
+ vec4 b0=vec4(x.xy,y.xy);vec4 b1=vec4(x.zw,y.zw);
+ vec4 s0=floor(b0)*2.0+1.0;vec4 s1=floor(b1)*2.0+1.0;vec4 sh=-step(h,vec4(0.0));
+ vec4 a0=b0.xzyw+s0.xzyw*sh.xxyy;vec4 a1=b1.xzyw+s1.xzyw*sh.zzww;
+ vec3 q0=vec3(a0.xy,h.x);vec3 q1=vec3(a0.zw,h.y);vec3 q2=vec3(a1.xy,h.z);vec3 q3=vec3(a1.zw,h.w);
+ vec4 nm=tis(vec4(dot(q0,q0),dot(q1,q1),dot(q2,q2),dot(q3,q3)));
+ q0*=nm.x;q1*=nm.y;q2*=nm.z;q3*=nm.w;
+ vec4 m=max(0.6-vec4(dot(x0,x0),dot(x1,x1),dot(x2,x2),dot(x3,x3)),0.0);m=m*m;
+ return 42.0*dot(m*m,vec4(dot(q0,x0),dot(q1,x1),dot(q2,x2),dot(q3,x3)));
+}
+vec3 lmDisp(vec3 n){
+ float t=uTime;
+ vec3 w=n*uFreq+vec3(0.0,0.0,t*0.3);
+ w+=0.35*vec3(snoise(w*0.7+t*0.15),snoise(w*0.7+11.3),snoise(w*0.7-7.1+t*0.1));
+ float d=snoise(w)*0.8+snoise(n*uFreq*1.9+vec3(t*0.4,-t*0.25,3.0))*0.2;
+ d*=uAmp;
+ float r=distance(n,uPtr);
+ d+=uPS*(0.15*exp(-r*r*26.0)+0.03*sin(r*30.0-t*7.0)*exp(-r*4.5));
+ return n*(1.0+d);
+}`;
+const NORM=`
+vec3 lmN=normalize(position);
+vec3 lmT=normalize(cross(lmN,abs(lmN.y)<0.99?vec3(0.0,1.0,0.0):vec3(1.0,0.0,0.0)));
+vec3 lmB=cross(lmN,lmT);
+vec3 lmP=lmDisp(lmN);
+vec3 lmP1=lmDisp(normalize(lmN+lmT*0.008));
+vec3 lmP2=lmDisp(normalize(lmN+lmB*0.008));
+vec3 objectNormal=normalize(cross(lmP1-lmP,lmP2-lmP));`;
+const mat=new THREE.MeshPhysicalMaterial({color:0xdfe4ea,metalness:1,roughness:0.12,clearcoat:1,clearcoatRoughness:0.06,envMap:envTex,envMapIntensity:1.6});
+mat.onBeforeCompile=s=>{
+  Object.assign(s.uniforms,U);
+  s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\n'+NOISE)
+    .replace('#include <beginnormal_vertex>',NORM)
+    .replace('#include <begin_vertex>','vec3 transformed=lmP;');
+  s.fragmentShader='uniform vec3 uRim;\n'+s.fragmentShader.replace('#include <tonemapping_fragment>',
+    'gl_FragColor.rgb+=uRim*pow(1.0-saturate(dot(normalize(vViewPosition),normal)),4.0)*0.22;\n#include <tonemapping_fragment>');
+};
+const detail=innerWidth<700?34:48;
+const geo=new THREE.IcosahedronGeometry(1,detail);
+const G=new THREE.Group();scene.add(G);
+G.add(new THREE.Mesh(geo,mat));
+$('rV').textContent=(geo.attributes.position.count/1000).toFixed(0)+'k';
+
+// ---------- HUD rings & dust ----------
+const lineMats=[];
+const LM=o=>{const m=new THREE.LineBasicMaterial({color:0x5fe3ff,transparent:true,opacity:o,toneMapped:false});lineMats.push(m);return m;};
+const arc=(r,a0,a1,n)=>{const p=[];for(let i=0;i<=n;i++){const a=a0+(a1-a0)*i/n;p.push(new THREE.Vector3(Math.cos(a)*r,0,Math.sin(a)*r));}return new THREE.BufferGeometry().setFromPoints(p);};
+const orbit=new THREE.Group();orbit.rotation.set(1.22,0,0.32);scene.add(orbit);
+orbit.add(new THREE.LineLoop(arc(1.5,0,Math.PI*2,256),LM(0.42)));
+const dotM=new THREE.MeshBasicMaterial({color:0x5fe3ff,toneMapped:false});
+const dot=new THREE.Mesh(new THREE.SphereGeometry(0.028,12,8),dotM);orbit.add(dot);
+const dial=new THREE.Group();dial.rotation.set(1.42,0,-0.12);scene.add(dial);
+{const p=[];for(let i=0;i<120;i++){const a=i/120*Math.PI*2,L=i%10===0?0.09:0.035;p.push(new THREE.Vector3(Math.cos(a)*1.78,0,Math.sin(a)*1.78),new THREE.Vector3(Math.cos(a)*(1.78+L),0,Math.sin(a)*(1.78+L)));}
+ dial.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(p),LM(0.3)));}
+for(let k=0;k<3;k++){const a=k*Math.PI*2/3;dial.add(new THREE.Line(arc(2.0,a,a+0.75,48),LM(0.55)));}
+const N=700,pos=new Float32Array(N*3);
+for(let i=0;i<N;i++){const v=new THREE.Vector3().randomDirection?new THREE.Vector3().randomDirection():new THREE.Vector3(Math.random()-.5,Math.random()-.5,Math.random()-.5).normalize();v.multiplyScalar(1.9+Math.random()*1.9);pos.set([v.x,v.y,v.z],i*3);}
+const dg=new THREE.BufferGeometry();dg.setAttribute('position',new THREE.BufferAttribute(pos,3));
+const dustM=new THREE.PointsMaterial({color:0x9fdcff,size:0.018,transparent:true,opacity:0.55,depthWrite:false,toneMapped:false});
+const dust=new THREE.Points(dg,dustM);scene.add(dust);
+
+// ---------- presets ----------
+const P=[
+ {n:'镓铟银',c:0xdfe4ea,r:0.12,rim:[0.25,0.8,1],ac:'#5fe3ff'},
+ {n:'冷蓝钛',c:0xa8c6ff,r:0.15,rim:[0.3,0.55,1],ac:'#7aa8ff'},
+ {n:'暗金',c:0xe6c48a,r:0.14,rim:[1,0.68,0.32],ac:'#ffc46b'},
+ {n:'黑铬',c:0x4d535b,r:0.07,rim:[0.3,0.9,1],ac:'#5fe3ff'}];
+$('presets').innerHTML=P.map((p,i)=>`<button data-i="${i}" aria-pressed="${i===0}">${p.n}</button>`).join('');
+const setPreset=i=>{const p=P[i];mat.color.setHex(p.c);mat.roughness=p.r;$('rough').value=p.r;U.uRim.value.setRGB(p.rim[0],p.rim[1],p.rim[2]);
+  document.documentElement.style.setProperty('--ac',p.ac);document.documentElement.style.setProperty('--line',p.ac+'48');
+  const col=new THREE.Color(p.ac);lineMats.forEach(m=>m.color.copy(col));dotM.color.copy(col);
+  document.querySelectorAll('#presets button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==i));};
+$('presets').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setPreset(+b.dataset.i);});
+
+// ---------- controls ----------
+let speed=1,paused=reduce;
+let parentReady=false, visible=true;
+addEventListener("message", e=>{if(e.source!==parent||!e.data||e.data.type!=="lm-hero-state")return;paused=!!e.data.paused;visible=!!e.data.visible;});
+if(reduce)$('spd').value=0.25;
+$('amp').oninput=e=>U.uAmp.value=+e.target.value;
+$('freq').oninput=e=>U.uFreq.value=+e.target.value;
+$('spd').oninput=e=>speed=+e.target.value;
+$('rough').oninput=e=>mat.roughness=+e.target.value;
+const togglePause=()=>{paused=!paused;$('pause').setAttribute('aria-pressed',paused);$('pause').textContent=paused?'继续':'暂停';parent.postMessage({type:'lm-hero-paused',paused},'*');};
+const toggleUI=()=>document.body.classList.toggle('clean');
+$('pause').onclick=togglePause;$('hide').onclick=toggleUI;$('show').onclick=toggleUI;
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'||e.target.tagName==='BUTTON')return;if(e.code==='Space'){e.preventDefault();togglePause();}if(e.key==='h'||e.key==='H')toggleUI();});
+
+// ---------- pointer: drag + ripple ----------
+const ray=new THREE.Raycaster(),ndc=new THREE.Vector2(),sph=new THREE.Sphere(new THREE.Vector3(),1.08),hit=new THREE.Vector3(),ptr=new THREE.Vector3(0,0,1),vel=new THREE.Vector2();
+let hover=false,drag=false,lx=0,ly=0;
+const probe=e=>{ndc.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);ray.setFromCamera(ndc,cam);
+  if(ray.ray.intersectSphere(sph,hit)){hover=true;ptr.copy(G.worldToLocal(hit.clone())).normalize();}else hover=false;};
+cv.addEventListener('pointerdown',e=>{drag=true;lx=e.clientX;ly=e.clientY;cv.setPointerCapture(e.pointerId);cv.classList.add('drag');probe(e);if(hover){U.uPtr.value.copy(ptr);U.uPS.value=1.9;}});
+cv.addEventListener('pointermove',e=>{probe(e);if(drag){const dx=e.clientX-lx,dy=e.clientY-ly;lx=e.clientX;ly=e.clientY;vel.set(dy*0.005,dx*0.005);G.rotation.y+=vel.y;G.rotation.x=Math.max(-1.2,Math.min(1.2,G.rotation.x+vel.x));}});
+const up=()=>{drag=false;cv.classList.remove('drag');};
+cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+cv.addEventListener('pointerleave',()=>{hover=false;});
+
+// ---------- size ----------
+const size=()=>{const w=innerWidth,h=innerHeight,a=w/h;R.setSize(w,h,false);cam.aspect=a;cam.position.set(0,0,Math.max(7,5.4/a));cam.lookAt(0,-0.32,0);cam.updateProjectionMatrix();};
+addEventListener('resize',size);size();
+
+// ---------- loop ----------
+let last=performance.now(),t=0,ang=0,fAcc=0,fN=0,fT=0;
+const loop=now=>{
+  const dt=Math.min((now-last)/1000,0.05);last=now;
+  if(!visible||document.hidden){requestAnimationFrame(loop);return;}
+  if(!paused){t+=dt*speed;ang+=dt*0.5*speed;}
+  U.uTime.value=t;
+  const target=hover?1:0;
+  U.uPS.value+=(target-U.uPS.value)*Math.min(dt*(U.uPS.value>1?2.5:5),1);
+  if(hover)U.uPtr.value.lerp(ptr,Math.min(dt*10,1)).normalize();
+  if(!drag){vel.multiplyScalar(0.94);G.rotation.y+=vel.y+(paused||reduce?0:dt*0.12);G.rotation.x=Math.max(-1.2,Math.min(1.2,G.rotation.x+vel.x));}
+  dot.position.set(Math.cos(ang)*1.5,0,Math.sin(ang)*1.5);
+  if(!paused){dial.rotation.y-=dt*0.05*speed;dust.rotation.y+=dt*0.02*speed;}
+  R.render(scene,cam);
+  if(!parentReady){parentReady=true;parent.postMessage({type:"lm-hero-ready"},"*");}
+  fAcc+=dt;fN++;fT+=dt;
+  if(fT>0.5){$('rP').textContent=Math.round(fN/fAcc);$('rA').textContent=U.uAmp.value.toFixed(2);$('rF').textContent=U.uFreq.value.toFixed(2);$('rS').textContent=speed.toFixed(2)+'×';fAcc=0;fN=0;fT=0;}
+  requestAnimationFrame(loop);
+};
+$('load').remove();
+requestAnimationFrame(loop);
+}
+}
+</script>
+</body>
+</html>
