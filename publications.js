@@ -12,7 +12,9 @@ window.PUBLICATIONS = [
     ],
     "doi": "10.1088/2631-7990/ae05d6",
     "equal": true,
-    "corresponding": true
+    "corresponding": true,
+    "image": "assets/-f6ydRqryjwC.webp",
+    "imageKind": "Figure 1"
   },
   {
     "id": "RHpTSmoSYBkC",
@@ -28,7 +30,10 @@ window.PUBLICATIONS = [
     "doi": "10.1038/s41467-026-76620-2",
     "equal": true,
     "order": 1,
-    "highlight": "A soft skin interface records the ECG and arterial pulse wave through a shared ionic pathway, preserving their relative timing."
+    "highlight": "A soft skin interface records the ECG and arterial pulse wave through a shared ionic pathway, preserving their relative timing.",
+    "imageAlt": "Mechano-ionic sensing principle, synchronized waveform, wristband and monitoring interface",
+    "image": "assets/RHpTSmoSYBkC.webp",
+    "imageKind": "Figure 4a–f"
   },
   {
     "id": "orcid-212968562",
@@ -41,6 +46,9 @@ window.PUBLICATIONS = [
     "sources": [
       "ORCID"
     ],
+    "image": "assets/acs-sensors-5c04840-figure-1.png",
+    "imageKind": "Figure 1",
+    "imageAlt": "Overview of how AI supports wearable sensing and cardiovascular health monitoring",
     "equal": true,
     "corresponding": true
   },
@@ -56,7 +64,9 @@ window.PUBLICATIONS = [
     ],
     "doi": "10.1007/s11431-025-3174-9",
     "equal": true,
-    "corresponding": true
+    "corresponding": true,
+    "image": "assets/_Qo2XoVZTnwC.webp",
+    "imageKind": "Figure 1a–d"
   },
   {
     "id": "e5wmG9Sq2KIC",
@@ -69,7 +79,9 @@ window.PUBLICATIONS = [
       "Scholar"
     ],
     "doi": "10.20517/ss.2025.102",
-    "corresponding": true
+    "corresponding": true,
+    "image": "assets/e5wmG9Sq2KIC.webp",
+    "imageKind": "Figure 1"
   },
   {
     "id": "orcid-205985452",
@@ -82,6 +94,9 @@ window.PUBLICATIONS = [
     "sources": [
       "ORCID"
     ],
+    "image": "assets/sciadv-aec2162-figure-1.jpg",
+    "imageKind": "Figure 1",
+    "imageAlt": "Gold–silver nanowire arrays on three substrate geometries and their optical and bioelectrical sensing applications",
     "imageSource": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12915605/"
   },
   {
@@ -94,7 +109,9 @@ window.PUBLICATIONS = [
     "sources": [
       "Scholar"
     ],
-    "doi": "10.1002/adfm.202513703"
+    "doi": "10.1002/adfm.202513703",
+    "image": "assets/hC7cP41nSMkC.webp",
+    "imageKind": "Figure 1 · Renewable liquid-metal electrodes"
   },
   {
     "id": "4JMBOYKVnBMC",
@@ -107,7 +124,10 @@ window.PUBLICATIONS = [
       "Scholar",
       "ORCID"
     ],
-    "doi": "10.1002/lpor.71806"
+    "doi": "10.1002/lpor.71806",
+    "imageAlt": "Device schematic, Schottky-interface mechanism, and transient response of the gallium oxide photodetector",
+    "image": "assets/4JMBOYKVnBMC.webp",
+    "imageKind": "Figure 2 · Working principle of interfacial pyroelectricity"
   },
   {
     "id": "mB3voiENLucC",
@@ -120,7 +140,9 @@ window.PUBLICATIONS = [
       "Scholar",
       "ORCID"
     ],
-    "doi": "10.1039/D5MH00460H"
+    "doi": "10.1039/D5MH00460H",
+    "image": "assets/mB3voiENLucC.webp",
+    "imageKind": "Figure 1a"
   },
   {
     "id": "ZeXyd9-uunAC",
@@ -138,7 +160,9 @@ window.PUBLICATIONS = [
     "equal": true,
     "corresponding": true,
     "order": 2,
-    "highlight": "Shear printing embeds gallium into the paper fiber network to form conductive traces that resist erasure."
+    "highlight": "Shear printing embeds gallium into the paper fiber network to form conductive traces that resist erasure.",
+    "image": "assets/ZeXyd9-uunAC.webp",
+    "imageKind": "Figure 1 · Selected panels"
   },
   {
     "id": "hFOr9nPyWt4C",
@@ -150,7 +174,9 @@ window.PUBLICATIONS = [
     "sources": [
       "Scholar"
     ],
-    "doi": "10.1002/advs.202509355"
+    "doi": "10.1002/advs.202509355",
+    "image": "assets/hFOr9nPyWt4C.webp",
+    "imageKind": "Figure 1a · Assay schematic"
   },
   {
     "id": "qUcmZB5y_30C",
@@ -163,7 +189,9 @@ window.PUBLICATIONS = [
       "Scholar"
     ],
     "doi": "10.1007/s42114-025-01344-8",
-    "equal": true
+    "equal": true,
+    "image": "assets/qUcmZB5y_30C.webp",
+    "imageKind": "Figure 1"
   },
   {
     "id": "IWHjjKOFINEC",
@@ -178,7 +206,9 @@ window.PUBLICATIONS = [
     ],
     "doi": "10.1016/j.matt.2025.102145",
     "equal": true,
-    "corresponding": true
+    "corresponding": true,
+    "image": "assets/IWHjjKOFINEC.webp",
+    "imageKind": "Graphical abstract"
   },
   {
     "id": "M3ejUd6NZC8C",
@@ -192,7 +222,9 @@ window.PUBLICATIONS = [
       "ORCID"
     ],
     "doi": "10.20517/ss.2023.41",
-    "equal": true
+    "equal": true,
+    "image": "assets/M3ejUd6NZC8C.webp",
+    "imageKind": "Figure 1"
   },
   {
     "id": "mVmsd5A6BfQC",
@@ -206,7 +238,9 @@ window.PUBLICATIONS = [
       "ORCID"
     ],
     "doi": "10.1039/d4tc02494j",
-    "corresponding": true
+    "corresponding": true,
+    "image": "assets/mVmsd5A6BfQC.webp",
+    "imageKind": "Figure 1"
   },
   {
     "id": "Wp0gIr-vW9MC",
@@ -220,7 +254,9 @@ window.PUBLICATIONS = [
       "ORCID"
     ],
     "doi": "10.1080/17452759.2024.2349677",
-    "corresponding": true
+    "corresponding": true,
+    "image": "assets/Wp0gIr-vW9MC.webp",
+    "imageKind": "Figure 1"
   },
   {
     "id": "QIV2ME_5wuYC",
@@ -233,7 +269,9 @@ window.PUBLICATIONS = [
       "Scholar",
       "ORCID"
     ],
-    "doi": "10.1016/j.cej.2024.150485"
+    "doi": "10.1016/j.cej.2024.150485",
+    "image": "assets/QIV2ME_5wuYC.webp",
+    "imageKind": "Figure 1 · Gel-based synthesis schematic"
   },
   {
     "id": "HDshCWvjkbEC",
@@ -246,7 +284,9 @@ window.PUBLICATIONS = [
       "Scholar",
       "ORCID"
     ],
-    "doi": "10.1021/acsnano.4c00509"
+    "doi": "10.1021/acsnano.4c00509",
+    "image": "assets/HDshCWvjkbEC.webp",
+    "imageKind": "Graphical abstract"
   },
   {
     "id": "aqlVkmm33-oC",
@@ -260,7 +300,9 @@ window.PUBLICATIONS = [
       "ORCID"
     ],
     "doi": "10.1016/j.bios.2024.116403",
-    "corresponding": true
+    "corresponding": true,
+    "image": "assets/aqlVkmm33-oC.webp",
+    "imageKind": "Figure 1 · Encapsulation and release schematic"
   },
   {
     "id": "qxL8FJ1GzNcC",
@@ -274,7 +316,9 @@ window.PUBLICATIONS = [
       "ORCID"
     ],
     "doi": "10.1002/advs.202306129",
-    "corresponding": true
+    "corresponding": true,
+    "image": "assets/qxL8FJ1GzNcC.webp",
+    "imageKind": "Figure 1"
   },
   {
     "id": "7PzlFSSx8tAC",
@@ -287,7 +331,9 @@ window.PUBLICATIONS = [
       "Scholar"
     ],
     "doi": "10.1016/j.snb.2024.136518",
-    "corresponding": true
+    "corresponding": true,
+    "image": "assets/7PzlFSSx8tAC.webp",
+    "imageKind": "Figure 1c–e"
   },
   {
     "id": "_kc_bZDykSQC",
@@ -301,7 +347,9 @@ window.PUBLICATIONS = [
       "ORCID"
     ],
     "doi": "10.20517/ss.2023.28",
-    "equal": true
+    "equal": true,
+    "image": "assets/_kc_bZDykSQC.webp",
+    "imageKind": "Figure 1"
   },
   {
     "id": "KlAtU1dfN6UC",
@@ -314,7 +362,10 @@ window.PUBLICATIONS = [
       "Scholar",
       "ORCID"
     ],
-    "doi": "10.1021/acsami.3c01860"
+    "doi": "10.1021/acsami.3c01860",
+    "image": "assets/asmi-movable-type-blocks.webp",
+    "imageKind": "Figures 1a and 4a–b · Selected panels",
+    "imageAlt": "Movable-type analogy and photographs of the physical hydrogel beads used as data blocks"
   },
   {
     "id": "TQgYirikUcIC",
@@ -327,7 +378,9 @@ window.PUBLICATIONS = [
       "Scholar",
       "ORCID"
     ],
-    "doi": "10.1021/acsnano.3c00009"
+    "doi": "10.1021/acsnano.3c00009",
+    "image": "assets/TQgYirikUcIC.webp",
+    "imageKind": "Graphical abstract"
   },
   {
     "id": "YOwf2qJgpHMC",
@@ -342,7 +395,9 @@ window.PUBLICATIONS = [
     ],
     "doi": "10.1021/acsami.3c11966",
     "equal": true,
-    "corresponding": true
+    "corresponding": true,
+    "image": "assets/YOwf2qJgpHMC.webp",
+    "imageKind": "Graphical abstract"
   },
   {
     "id": "dhFuZR0502QC",
@@ -356,7 +411,9 @@ window.PUBLICATIONS = [
       "ORCID"
     ],
     "doi": "10.3390/chemosensors11020149",
-    "corresponding": true
+    "corresponding": true,
+    "image": "assets/dhFuZR0502QC.webp",
+    "imageKind": "Figure 1"
   },
   {
     "id": "ULOm3_A8WrAC",
@@ -369,7 +426,9 @@ window.PUBLICATIONS = [
       "Scholar",
       "ORCID"
     ],
-    "doi": "10.1038/s44222-023-00032-w"
+    "doi": "10.1038/s44222-023-00032-w",
+    "image": "assets/ULOm3_A8WrAC.webp",
+    "imageKind": "Figure 1c–g"
   },
   {
     "id": "4DMP91E08xMC",
@@ -383,7 +442,9 @@ window.PUBLICATIONS = [
       "ORCID"
     ],
     "doi": "10.1021/acsbiomaterials.3c00807",
-    "equal": true
+    "equal": true,
+    "image": "assets/4DMP91E08xMC.webp",
+    "imageKind": "Graphical abstract"
   },
   {
     "id": "L8Ckcad2t8MC",
@@ -398,7 +459,9 @@ window.PUBLICATIONS = [
     ],
     "doi": "10.1002/aisy.202300173",
     "equal": true,
-    "corresponding": true
+    "corresponding": true,
+    "image": "assets/L8Ckcad2t8MC.webp",
+    "imageKind": "Figure 1b–c"
   },
   {
     "id": "3fE2CSJIrl8C",
@@ -412,7 +475,9 @@ window.PUBLICATIONS = [
       "ORCID"
     ],
     "doi": "10.3390/bios13010028",
-    "equal": true
+    "equal": true,
+    "image": "assets/3fE2CSJIrl8C.webp",
+    "imageKind": "Figure 1"
   },
   {
     "id": "Zph67rFs4hoC",
@@ -426,7 +491,9 @@ window.PUBLICATIONS = [
       "ORCID"
     ],
     "doi": "10.1016/j.bios.2023.115412",
-    "corresponding": true
+    "corresponding": true,
+    "image": "assets/Zph67rFs4hoC.webp",
+    "imageKind": "Figure 1"
   },
   {
     "id": "9ZlFYXVOiuMC",
@@ -439,7 +506,9 @@ window.PUBLICATIONS = [
       "Scholar",
       "ORCID"
     ],
-    "doi": "10.1109/JSEN.2023.3303441"
+    "doi": "10.1109/JSEN.2023.3303441",
+    "image": "assets/9ZlFYXVOiuMC.webp",
+    "imageKind": "Graphical abstract"
   },
   {
     "id": "8k81kl-MbHgC",
@@ -453,7 +522,9 @@ window.PUBLICATIONS = [
       "ORCID"
     ],
     "doi": "10.1016/j.trac.2022.116640",
-    "equal": true
+    "equal": true,
+    "image": "assets/8k81kl-MbHgC.webp",
+    "imageKind": "Figure 1"
   },
   {
     "id": "kNdYIx-mwKoC",
@@ -467,7 +538,9 @@ window.PUBLICATIONS = [
       "ORCID"
     ],
     "doi": "10.1016/j.aca.2022.339770",
-    "corresponding": true
+    "corresponding": true,
+    "image": "assets/kNdYIx-mwKoC.webp",
+    "imageKind": "Graphical abstract"
   },
   {
     "id": "MXK_kJrjxJIC",
@@ -481,7 +554,9 @@ window.PUBLICATIONS = [
       "ORCID"
     ],
     "doi": "10.1021/acsami.2c15282",
-    "equal": true
+    "equal": true,
+    "image": "assets/MXK_kJrjxJIC.webp",
+    "imageKind": "Graphical abstract"
   },
   {
     "id": "qjMakFHDy7sC",
@@ -494,7 +569,9 @@ window.PUBLICATIONS = [
       "Scholar",
       "ORCID"
     ],
-    "doi": "10.1016/j.cej.2021.134234"
+    "doi": "10.1016/j.cej.2021.134234",
+    "image": "assets/qjMakFHDy7sC.webp",
+    "imageKind": "Figure 1"
   },
   {
     "id": "UeHWp8X0CEIC",
@@ -507,7 +584,9 @@ window.PUBLICATIONS = [
       "Scholar",
       "ORCID"
     ],
-    "doi": "10.1126/sciadv.abk0100"
+    "doi": "10.1126/sciadv.abk0100",
+    "image": "assets/UeHWp8X0CEIC.webp",
+    "imageKind": "Figure 5a · Device photograph"
   },
   {
     "id": "_FxGoFyzp5QC",
@@ -520,7 +599,9 @@ window.PUBLICATIONS = [
       "Scholar",
       "ORCID"
     ],
-    "doi": "10.1021/acsami.0c20418"
+    "doi": "10.1021/acsami.0c20418",
+    "image": "assets/_FxGoFyzp5QC.webp",
+    "imageKind": "Graphical abstract"
   },
   {
     "id": "9yKSN-GCB0IC",
@@ -532,7 +613,9 @@ window.PUBLICATIONS = [
     "sources": [
       "Scholar"
     ],
-    "doi": "10.1093/nar/gkab230"
+    "doi": "10.1093/nar/gkab230",
+    "image": "assets/9yKSN-GCB0IC.webp",
+    "imageKind": "Figure 1 · DNA data storage workflow"
   },
   {
     "id": "W7OEmFMy1HYC",
@@ -546,7 +629,9 @@ window.PUBLICATIONS = [
       "ORCID"
     ],
     "doi": "10.1002/aelm.201900721",
-    "equal": true
+    "equal": true,
+    "image": "assets/W7OEmFMy1HYC.webp",
+    "imageKind": "Figure 1"
   },
   {
     "id": "d1gkVwhDpl0C",
@@ -559,7 +644,9 @@ window.PUBLICATIONS = [
       "Scholar",
       "ORCID"
     ],
-    "doi": "10.1016/j.scib.2020.06.002"
+    "doi": "10.1016/j.scib.2020.06.002",
+    "image": "assets/d1gkVwhDpl0C.webp",
+    "imageKind": "Figure 1"
   },
   {
     "id": "eQOLeE2rZwMC",
@@ -572,7 +659,9 @@ window.PUBLICATIONS = [
       "Scholar",
       "ORCID"
     ],
-    "doi": "10.1016/j.talanta.2020.120786"
+    "doi": "10.1016/j.talanta.2020.120786",
+    "image": "assets/eQOLeE2rZwMC.webp",
+    "imageKind": "Figure 1"
   },
   {
     "id": "2osOgNQ5qMEC",
@@ -588,7 +677,10 @@ window.PUBLICATIONS = [
     "doi": "10.1002/adfm.201901370",
     "journal": "Advanced Functional Materials",
     "order": 3,
-    "highlight": "Magnetic fields guide liquid metal into conductive patterns on flat and curved substrates."
+    "highlight": "Magnetic fields guide liquid metal into conductive patterns on flat and curved substrates.",
+    "imageAlt": "Magnetic patterning schematic and photographs of patterned substrates",
+    "image": "assets/2osOgNQ5qMEC.webp",
+    "imageKind": "Research figure · Fig. 1"
   },
   {
     "id": "zYLM7Y9cAGgC",
@@ -601,7 +693,9 @@ window.PUBLICATIONS = [
       "Scholar",
       "ORCID"
     ],
-    "doi": "10.1039/C9AN01042D"
+    "doi": "10.1039/C9AN01042D",
+    "image": "assets/zYLM7Y9cAGgC.webp",
+    "imageKind": "Figure 1"
   },
   {
     "id": "u5HHmVD_uO8C",
@@ -614,7 +708,9 @@ window.PUBLICATIONS = [
       "Scholar",
       "ORCID"
     ],
-    "doi": "10.1039/C9LC00445A"
+    "doi": "10.1039/C9LC00445A",
+    "image": "assets/u5HHmVD_uO8C.webp",
+    "imageKind": "Figure 1"
   },
   {
     "id": "u-x6o8ySG0sC",
@@ -627,7 +723,9 @@ window.PUBLICATIONS = [
       "Scholar",
       "ORCID"
     ],
-    "doi": "10.1016/j.snb.2019.01.017"
+    "doi": "10.1016/j.snb.2019.01.017",
+    "image": "assets/u-x6o8ySG0sC.webp",
+    "imageKind": "Figure 1"
   },
   {
     "id": "IjCSPb-OGe4C",
@@ -640,7 +738,9 @@ window.PUBLICATIONS = [
       "Scholar",
       "ORCID"
     ],
-    "doi": "10.1039/C8AN00939B"
+    "doi": "10.1039/C8AN00939B",
+    "image": "assets/IjCSPb-OGe4C.webp",
+    "imageKind": "Figure 1"
   },
   {
     "id": "Y0pCki6q_DkC",
@@ -653,7 +753,9 @@ window.PUBLICATIONS = [
       "Scholar",
       "ORCID"
     ],
-    "doi": "10.1021/acssuschemeng.7b03679"
+    "doi": "10.1021/acssuschemeng.7b03679",
+    "image": "assets/Y0pCki6q_DkC.webp",
+    "imageKind": "Graphical abstract"
   },
   {
     "id": "ufrVoPGSRksC",
@@ -666,7 +768,9 @@ window.PUBLICATIONS = [
       "Scholar",
       "ORCID"
     ],
-    "doi": "10.1021/acs.analchem.7b03790"
+    "doi": "10.1021/acs.analchem.7b03790",
+    "image": "assets/ufrVoPGSRksC.webp",
+    "imageKind": "Graphical abstract"
   },
   {
     "id": "R3hNpaxXUhUC",
@@ -679,7 +783,9 @@ window.PUBLICATIONS = [
       "Scholar",
       "ORCID"
     ],
-    "doi": "10.1016/j.aca.2017.09.040"
+    "doi": "10.1016/j.aca.2017.09.040",
+    "image": "assets/R3hNpaxXUhUC.webp",
+    "imageKind": "Graphical abstract"
   },
   {
     "id": "YsMSGLbcyi4C",
@@ -692,7 +798,9 @@ window.PUBLICATIONS = [
       "Scholar",
       "ORCID"
     ],
-    "doi": "10.1039/C6RA26500F"
+    "doi": "10.1039/C6RA26500F",
+    "image": "assets/YsMSGLbcyi4C.webp",
+    "imageKind": "Figure 1"
   },
   {
     "id": "WF5omc3nYNoC",
@@ -705,7 +813,9 @@ window.PUBLICATIONS = [
       "Scholar",
       "ORCID"
     ],
-    "doi": "10.1039/C7AY00582B"
+    "doi": "10.1039/C7AY00582B",
+    "image": "assets/WF5omc3nYNoC.webp",
+    "imageKind": "Figure 1"
   },
   {
     "id": "Tyk-4Ss8FVUC",
@@ -718,6 +828,8 @@ window.PUBLICATIONS = [
       "Scholar",
       "ORCID"
     ],
-    "doi": "10.1039/c6lc00633g"
+    "doi": "10.1039/c6lc00633g",
+    "image": "assets/Tyk-4Ss8FVUC.webp",
+    "imageKind": "Figure 1"
   }
 ];
