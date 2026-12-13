@@ -1,7 +1,10 @@
 "use strict";
 
-const papers = window.PUBLICATIONS || [];
+const papers = [...(window.PUBLICATIONS || [])].sort((a, b) => (b.year || 0) - (a.year || 0));
 const catalog = document.getElementById("catalog");
+const collaborations = document.getElementById("collaborative-publications");
+const collaborativeCatalog = document.getElementById("collaborative-catalog");
+const collaborationCount = document.getElementById("collaboration-count");
 const results = document.getElementById("results");
 const search = document.getElementById("search");
 const year = document.getElementById("year");
@@ -71,18 +74,32 @@ function normalize(s) {
   return s.toLowerCase().normalize("NFKD").replace(/\p{Mark}/gu, "").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 }
 
+function isLeadAuthor(paper) {
+  const firstAuthor = paper.authors?.split(",", 1)[0]?.trim();
+  return paper.equal || paper.corresponding || /^(?:Biao|B\.?)\s+Ma$/i.test(firstAuthor || "");
+}
+
 function renderArchive() {
   const terms = normalize(search.value).split(" ").filter(Boolean);
   const matches = papers.filter(paper => {
     const text = normalize([paper.title, paper.authors, paper.venue, paper.doi, "Biao Ma"].join(" "));
     return (!year.value || String(paper.year) === year.value) && terms.every(term => text.includes(term));
   });
+  const lead = [];
+  const collaborative = [];
+  for (const paper of matches) {
+    (isLeadAuthor(paper) ? lead : collaborative).push(paper);
+  }
+  collaborativeCatalog.replaceChildren(...collaborative.map(archiveRow));
+  collaborationCount.textContent = `(${collaborative.length})`;
+  collaborations.hidden = !collaborative.length;
+  collaborations.open = Boolean(collaborative.length && (terms.length || year.value));
   results.textContent = `${matches.length} publication${matches.length === 1 ? "" : "s"}`;
   if (!matches.length) {
     catalog.replaceChildren(element("p", "", papers.length ? "No results. Try a different search or year." : "Publication records are unavailable."));
     return;
   }
-  catalog.replaceChildren(...matches.map(archiveRow));
+  catalog.replaceChildren(...lead.map(archiveRow));
 }
 
 for (const value of [...new Set(papers.map(paper => paper.year).filter(Boolean))].sort((a, b) => b - a)) {
