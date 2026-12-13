@@ -65,8 +65,7 @@ h1, h2, h3, p { margin-top: 0; }
 .profiles span { color: var(--accent); }
 .section { padding-block: clamp(2.5rem, 5vw, 4.25rem); scroll-margin-top: 1.2rem; }
 h2 { font: clamp(2.5rem, 5.5vw, 4.1rem)/1.04 var(--serif); letter-spacing: -.052em; margin-bottom: 1.6rem; }
-.about { display: grid; grid-template-columns: clamp(100px, 13vw, 146px) minmax(0, 68ch); gap: clamp(1.4rem, 3.5vw, 3rem); align-items: start; justify-content: center; }
-.about-portrait { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border: 1px solid var(--line); border-radius: 12px; }
+.about { max-width: 69ch; }
 .about h2 { margin-bottom: .42rem; font-size: clamp(2.1rem, 3.7vw, 3.2rem); }
 .about-name { margin-bottom: .65rem; font-size: 1.06rem; font-weight: 700; }
 .body-copy { color: #354153; font-size: 1.04rem; line-height: 1.7; margin-bottom: 0; }
@@ -195,10 +194,6 @@ h2 { font: clamp(2.5rem, 5.5vw, 4.1rem)/1.04 var(--serif); letter-spacing: -.052
   .wordmark { font-size: 1.05rem; }
   .research-grid, .selected-grid, .outreach { grid-template-columns: minmax(0, 1fr); }
   .research-card summary .card-copy { min-height: auto; }
-  .about { grid-template-columns: 76px minmax(0, 1fr); gap: .9rem 1rem; align-items: center; }
-  .about-copy { display: contents; }
-  .about-name { margin-bottom: 0; }
-  .about .body-copy { grid-column: 1 / -1; }
   .publication { grid-template-columns: clamp(88px, 28vw, 140px) minmax(0, 1fr); gap: .65rem; }
   .publication .year-only { font-size: 1rem; }
   .filters { grid-template-columns: minmax(0, 1fr) 100px; gap: .5rem; }
