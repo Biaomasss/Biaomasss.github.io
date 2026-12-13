@@ -32,7 +32,7 @@ function figure(paper, className) {
   return node;
 }
 
-function authors(paper) {
+function authors(paper, showRoles = true) {
   const line = element("p", "authors");
   if (!paper.authors) {
     line.textContent = "Author list available at the publisher";
@@ -46,7 +46,7 @@ function authors(paper) {
     }
     const fullName = element("strong", "", "Biao Ma");
     line.append(fullName);
-    if (paper.equal || paper.corresponding) {
+    if (showRoles && (paper.equal || paper.corresponding)) {
       const marker = element("sup", "", `${paper.equal ? "†" : ""}${paper.corresponding ? "*" : ""}`);
       const roles = [paper.equal && "Co-first author", paper.corresponding && "Corresponding author"].filter(Boolean);
       marker.setAttribute("aria-label", roles.join(", "));
@@ -112,7 +112,7 @@ for (const item of document.querySelectorAll(".research-papers li")) {
   const paper = papersByLink.get(item.querySelector("a").href.toLowerCase());
   if (!paper) continue;
   if (paper.image) item.prepend(figure(paper, "publication-media"));
-  item.append(authors(paper));
+  item.append(authors(paper, false));
 }
 const mediaDialog = document.getElementById("media-dialog");
 if (typeof mediaDialog.showModal === "function") {
