@@ -10,58 +10,27 @@
   <script defer src="publication-summaries.js"></script>
   <script defer src="site.js"></script>
 
-<style>
-.hero-liquid-stage { position:absolute; inset:-3% -3% 0; z-index:5; width:106%; height:103%; border:0; background:transparent; opacity:0; pointer-events:none; }
-.hero-art[data-liquid-ready] .hero-liquid-stage { opacity:1; pointer-events:auto; }
-.hero-art[data-liquid-ready] .orbital-scene, .hero-art[data-liquid-ready] .orbit-toggle { display:none; }
-.hero-liquid-motion { position:absolute; right:0; bottom:0; z-index:6; border:1px solid #a1b2c347; border-radius:6px; padding:.3rem .55rem; color:#d4e0ed; background:#101722b3; font-size:.72rem; cursor:pointer; }
-.hero-liquid-motion:hover, .hero-liquid-motion:focus-visible {border-color:var(--accent)}
-</style>
-<style>
-.load-site-video { margin:.6rem; font:inherit; font-size:.83rem; color:var(--accent); background:transparent; border:1px solid currentColor; border-radius:.4rem; padding:.4rem .65rem; cursor:pointer; }
-.site-video-status { font-size:.79rem; }
-</style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="masthead" id="top">
     <div class="wrap bar">
-      <a class="wordmark" href="#top">Biao Ma</a>
+      <a class="wordmark" href="#top">Home</a>
       <nav aria-label="Main">
         <a href="#about">About</a><a href="#research">Research</a><a href="#publications">Publications</a><a href="#gallery">Gallery</a><a href="#outreach">Outreach</a>
       </nav>
     </div>
   </header>
   <main id="main">
-    <section class="hero" aria-labelledby="name">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-bg" id="lmbg" aria-hidden="true"></div>
       <div class="wrap hero-body">
         <div class="hero-copy">
-          <h1 id="name">Biao Ma</h1>
-          <p class="hero-topic">Liquid Metals <i>&amp;</i><br>Soft Bioelectronics</p>
+          <h1 class="hero-topic" id="hero-title">Liquid Metals <i>&amp;</i><br>Soft Bioelectronics</h1>
           <div class="hero-actions">
             <a class="button primary" href="#research">Explore research <span aria-hidden="true">↓</span></a>
             <a class="button" href="#publications">Publications <span aria-hidden="true">↘</span></a>
           </div>
-        </div>
-        <div class="hero-art">
-          <iframe class="hero-liquid-stage" data-liquid-metal-stage="assets/liquid-metal-sphere.html"
-            title="Interactive liquid metal sphere. Drag to rotate; click to create a ripple."
-            sandbox="allow-scripts" tabindex="-1"></iframe>
-          <button class="hero-liquid-motion" type="button" hidden aria-pressed="false">Pause motion</button>
-
-          <div class="orbital-scene" aria-hidden="true">
-            <div class="orbit orbit-secondary"></div>
-            <div class="orbit orbit-rear"></div>
-            <img class="orb" src="assets/liquid-metal-gallium.png" alt="" width="768" height="768">
-            <div class="orbit orbit-front"></div>
-            <span class="orbit-object orbit-object--dna" title="DNA double helix"></span>
-            <span class="orbit-object orbit-object--ecg" title="Electrocardiographic sensing"></span>
-            <span class="orbit-object orbit-object--film" title="Flexible electronic circuits"></span>
-            <span class="orbit-object orbit-object--drop" title="Liquid metal droplet"></span>
-            <span class="orbit-object orbit-object--gel" title="Porous hydrogel"></span>
-            <span class="orbit-object orbit-object--magnet" title="Magnetic manipulation"></span>
-          </div>
-          <button class="orbit-toggle" type="button" hidden>Pause motion</button>
         </div>
       </div>
       <div class="wrap profiles" aria-label="Academic profiles">
@@ -73,6 +42,7 @@
     <section class="wrap section about" id="about">
       <div>
         <h2>About</h2>
+        <p class="about-name">Biao Ma, PhD</p>
       </div>
       <div class="body-copy">
         <p>I am an Assistant Research Fellow at Southeast University. My research examines how interfacial phenomena and phase transitions govern the flow, adhesion, and morphological stability of liquid metals. I develop fabrication methods based on these mechanisms and explore how the distinctive properties of liquid metals can be harnessed in soft bioelectronics.</p>
@@ -186,11 +156,9 @@
         <div class="videos">
           <article class="gallery-card">
             <div class="video-preview">
-              <video id="shear-movie" data-split-video="assets/si/shear-printing.mp4" controls muted loop playsinline preload="none"
+              <video id="shear-movie" data-split-video="assets/si/shear-printing.mp4#t=5" controls autoplay muted loop playsinline preload="metadata"
                      poster="assets/video-shear-printing.webp" width="640" height="360"
-                     aria-label="Digital shear printing, supplementary movie S2">
-                
-              </video><button type="button" class="load-site-video" aria-controls="shear-movie">Play video <span aria-hidden="true">▶</span></button><span class="site-video-status" role="status"></span>
+                     aria-label="Digital shear printing, supplementary movie S2"></video>
             </div>
             <div class="gallery-copy">
               <h4>Digital shear printing</h4>
@@ -199,7 +167,7 @@
           </article>
           <article class="gallery-card">
             <div class="video-preview">
-              <video controls muted loop playsinline preload="none" src="assets/si/magnetic-patterning-s1.mp4"
+              <video controls autoplay muted loop playsinline preload="metadata" src="assets/si/magnetic-patterning-s1.mp4"
                      poster="assets/si/magnetic-patterning-s1.jpg" width="640" height="360"
                      aria-label="Magnetic patterning on hydrogel, supplementary movie S1"></video>
             </div>
@@ -210,7 +178,7 @@
           </article>
           <article class="gallery-card">
             <div class="video-preview">
-              <video id="matter-movie" controls muted playsinline preload="none" src="assets/si/matter-dna-storage-s1.mp4"
+              <video id="matter-movie" controls autoplay muted playsinline preload="metadata" src="assets/si/matter-dna-storage-s1.mp4"
                      poster="assets/si/matter-dna-storage-s1.jpg" width="640" height="360" aria-label="Liquid metals for DNA data storage"></video>
             </div>
             <div class="gallery-copy">
@@ -220,11 +188,9 @@
           </article>
           <article class="gallery-card">
             <div class="video-preview">
-              <video id="mechano-ionic-movie" data-split-video="assets/si/mechano-ionic-skin.mp4" controls muted loop playsinline preload="none"
+              <video id="mechano-ionic-movie" data-split-video="assets/si/mechano-ionic-skin.mp4" controls autoplay muted loop playsinline preload="metadata"
                      poster="assets/video-mechano-ionic-skin.webp" width="640" height="360"
-                     aria-label="Mechano-ionic skin for blood pressure monitoring, supplementary movie 1">
-                
-              </video><button type="button" class="load-site-video" aria-controls="mechano-ionic-movie">Play video <span aria-hidden="true">▶</span></button><span class="site-video-status" role="status"></span>
+                     aria-label="Mechano-ionic skin for blood pressure monitoring, supplementary movie 1"></video>
             </div>
             <div class="gallery-copy">
               <h4>Mechano-ionic skin for blood pressure monitoring</h4>
@@ -267,50 +233,7 @@
     </div>
   </footer>
 
-<script>
-(() => {
-  const frame=document.querySelector('[data-liquid-metal-stage]');
-  const hero=frame.parentElement, button=hero.querySelector('.hero-liquid-motion');
-  const preference=matchMedia('(prefers-reduced-motion: reduce)');
-  let paused=preference.matches, visible=true;
-  const state=()=> {
-    frame.contentWindow?.postMessage({type:'lm-hero-state',paused,visible},'*');
-    button.textContent=paused?'Resume motion':'Pause motion';
-    button.setAttribute('aria-pressed',String(paused));
-  };
-  addEventListener('message',event=>{
-    if(event.source!==frame.contentWindow||!event.data)return;
-    if(event.data.type==='lm-hero-ready'){
-      hero.dataset.liquidReady='true'; frame.tabIndex=0; button.hidden=false; state();
-    }else if(event.data.type==='lm-hero-paused'){
-      paused=!!event.data.paused;state();
-    }
-  });
-  button.addEventListener('click',()=>{paused=!paused; state();});
-  preference.addEventListener?.('change',e=>{paused=e.matches;state();});
-  if('IntersectionObserver' in window) new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;state();}).observe(hero);
-  frame.src=frame.dataset.liquidMetalStage;
-})();
-</script>
-<script>
-document.querySelectorAll('[data-split-video]').forEach(video=>{
-  const player=video.parentElement, button=player.querySelector('.load-site-video'), status=player.querySelector('.site-video-status');
-  button.addEventListener('click',async ()=>{
-    button.disabled=true; status.textContent='Loading video…';
-    try {
-      const parts=await Promise.all([1,2].map(i=>fetch(video.dataset.splitVideo+'.part'+i).then(r=>{
-        if(!r.ok)throw new Error('Video not available'); return r.arrayBuffer();
-      })));
-      video.src=URL.createObjectURL(new Blob(parts,{type:'video/mp4'}));
-      video.load();
-      button.hidden=true;status.textContent='';
-      video.play().catch(()=>{status.textContent='Press Play on the video.'});
-    } catch {
-      status.textContent='Could not load the video. Try again or use the article link.';
-      button.disabled=false;
-    }
-  });
-});
-</script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="assets/js/liquid-metal-bg.js"></script>
 </body>
 </html>

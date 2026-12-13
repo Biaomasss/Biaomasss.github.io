@@ -119,85 +119,54 @@ year.addEventListener("change", renderArchive);
 document.querySelector(".filters").addEventListener("submit", event => event.preventDefault());
 renderArchive();
 
-function initResearchOrbit() {
-  const scene = document.querySelector(".orbital-scene");
-  if (!scene) return;
+function initLiquidMetalHero() {
+  const container = document.getElementById("lmbg");
+  const renderer = window.LiquidMetalBG;
+  if (!container || !renderer) return;
 
-  const objects = [...scene.querySelectorAll(".orbit-object")];
-  const track = scene.querySelector(".orbit-rear");
-  const toggle = document.querySelector(".orbit-toggle");
-  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
-  const tilt = parseFloat(getComputedStyle(scene).getPropertyValue("--orbit-tilt")) * Math.PI / 180;
-  const cosTilt = Math.cos(tilt);
-  const sinTilt = Math.sin(tilt);
-  const lapMs = 86000;
-  let centerX, centerY, radiusX, radiusY;
-  let phase = .053;
-  let previousTime = 0;
-  let frameId = 0;
-  let isVisible = true;
-  let paused = false;
+  const mount = () => {
+    try {
+      renderer.mount(container, { maxPixelRatio: 1.5 });
+    } catch {
+      container.replaceChildren();
+    }
+  };
 
-  function placeObjects() {
-    objects.forEach((object, index) => {
-      const angle = (phase + index / objects.length) * 2 * Math.PI;
-      const depth = Math.sin(angle);
-      const along = radiusX * Math.cos(angle);
-      const across = radiusY * depth;
-      const x = centerX + along * cosTilt - across * sinTilt;
-      const y = centerY + along * sinTilt + across * cosTilt;
-
-      object.toggleAttribute("data-front", depth >= 0);
-      object.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%) scale(${1 + .14 * depth})`;
-      object.style.opacity = .73 + .13 * depth;
-    });
+  if (window.THREE?.REVISION === "128") {
+    mount();
+  } else {
+    const library = document.createElement("script");
+    library.src = "assets/js/three-r128.min.js";
+    library.addEventListener("load", mount, { once: true });
+    document.head.append(library);
   }
+}
 
-  function measureTrack() {
-    centerX = scene.clientWidth / 2;
-    centerY = scene.clientHeight / 2;
-    radiusX = track.offsetWidth / 2;
-    radiusY = track.offsetHeight / 2;
-    placeObjects();
-  }
+initLiquidMetalHero();
 
-  function animate(time) {
-    if (previousTime) phase = (phase + Math.min(time - previousTime, 100) / lapMs) % 1;
-    previousTime = time;
-    placeObjects();
-    frameId = requestAnimationFrame(animate);
-  }
+async function loadGalleryVideo(video) {
+  const [path, start] = video.dataset.splitVideo.split("#");
+  const fragment = start ? `#${start}` : "";
+  let source = path;
 
-  function syncMotion() {
-    toggle.hidden = reducedMotion.matches;
-    toggle.textContent = paused ? "Resume motion" : "Pause motion";
-    const moving = isVisible && !paused && !reducedMotion.matches;
-    scene.toggleAttribute("data-moving", moving);
-    if (moving) {
-      if (!frameId) frameId = requestAnimationFrame(animate);
-    } else if (frameId) {
-      cancelAnimationFrame(frameId);
-      frameId = 0;
-      previousTime = 0;
+  if (location.protocol !== "file:") {
+    try {
+      const parts = await Promise.all([1, 2].map(async number => {
+        const response = await fetch(`${path}.part${number}`);
+        if (!response.ok) throw new Error(`Video part ${number} is unavailable`);
+        return response.arrayBuffer();
+      }));
+      source = URL.createObjectURL(new Blob(parts, { type: "video/mp4" }));
+    } catch {
+      // Local previews and other hosts may serve a single MP4 instead.
     }
   }
 
-  toggle.addEventListener("click", () => {
-    paused = !paused;
-    syncMotion();
-  });
-  reducedMotion.addEventListener("change", syncMotion);
-  new ResizeObserver(measureTrack).observe(scene);
-  new IntersectionObserver(([entry]) => {
-    isVisible = entry.isIntersecting;
-    syncMotion();
-  }).observe(scene);
-  measureTrack();
-  scene.dataset.ready = "";
-  syncMotion();
+  video.src = source + fragment;
+  video.play().catch(() => {});
 }
 
-initResearchOrbit();
+document.querySelectorAll("[data-split-video]").forEach(loadGalleryVideo);
 
 const matterMovie = document.getElementById("matter-movie");
 const matterClipCount = 4;
