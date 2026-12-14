@@ -53,9 +53,8 @@ nav a:hover, .profiles a:hover, footer a:hover { text-decoration: underline; }
 .hero .label { color: var(--accent); }
 .signal { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: currentColor; margin-right: .65rem; vertical-align: 1px; box-shadow: 0 0 12px var(--accent); }
 h1, h2, h3, p { margin-top: 0; }
-.hero-topic { font: clamp(2.2rem, 5vw, 4.85rem)/1.02 var(--serif); letter-spacing: -.04em; margin-bottom: 1.1rem; }
+.hero-topic { font: clamp(2.2rem, 5vw, 4.85rem)/1.02 var(--serif); letter-spacing: -.04em; margin-bottom: 1.8rem; }
 .hero-topic i { color: var(--accent); font-weight: normal; }
-.hero-description { color: #c7d3e0; max-width: 40ch; font-size: 1rem; margin-bottom: 1.6rem; }
 .hero-actions, .profiles { display: flex; flex-wrap: wrap; gap: .7rem; }
 .button { padding: .62rem 1rem; border: 1px solid #b4c3d566; border-radius: 6px; font-size: .85rem; text-decoration: none; display: inline-flex; gap: .55rem; align-items: baseline; }
 .button:hover { background: #ffffff12; text-decoration: none; }
