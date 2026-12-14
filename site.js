@@ -112,7 +112,6 @@ for (const item of document.querySelectorAll(".research-papers li")) {
   const paper = papersByLink.get(item.querySelector("a").href.toLowerCase());
   if (!paper) continue;
   if (paper.image) item.prepend(figure(paper, "publication-media"));
-  item.append(authors(paper, false));
 }
 const mediaDialog = document.getElementById("media-dialog");
 if (typeof mediaDialog.showModal === "function") {

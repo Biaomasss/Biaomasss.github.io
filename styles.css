@@ -72,6 +72,8 @@ h2 { font: clamp(2.5rem, 5.5vw, 4.1rem)/1.04 var(--serif); letter-spacing: -.052
 .about-text { padding-top: .9rem; }
 .body-copy { color: #354153; font-size: 1.04rem; line-height: 1.7; margin-bottom: 0; }
 .about .body-copy { max-width: 68ch; text-wrap: pretty; }
+.about .body-copy a { text-decoration: underline; text-decoration-color: #8aa3b5; text-underline-offset: .2em; }
+.about .body-copy a:hover { text-decoration-color: currentColor; }
 .research-note { margin: 1.4rem 0 0; color: var(--muted); font-size: .9rem; }
 @media (max-width: 800px) { .about { grid-template-columns: minmax(0, 1fr); gap: 1.4rem; } .about-text { padding-top: 0; } }
 .research { background: #eff3f5; }
