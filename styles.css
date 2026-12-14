@@ -65,7 +65,14 @@ h1, h2, h3, p { margin-top: 0; }
 .profiles span { color: var(--accent); }
 .section { padding-block: clamp(2.5rem, 5vw, 4.25rem); scroll-margin-top: 1.2rem; }
 h2 { font: clamp(2.5rem, 5.5vw, 4.1rem)/1.04 var(--serif); letter-spacing: -.052em; margin-bottom: 1.6rem; }
-.about { display: grid; grid-template-columns: minmax(0, .4fr) minmax(0, 1fr); gap: clamp(1.5rem, 5vw, 5rem); align-items: start; }
+.about { display: grid; grid-template-columns: minmax(0, .4fr) minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: clamp(1.5rem, 5vw, 5rem); row-gap: 1.8rem; align-items: start; }
+.about-head { grid-column: 1; grid-row: 1; }
+.about-text { grid-column: 2; grid-row: 1 / span 2; }
+.about-edu { grid-column: 1; grid-row: 2; }
+.about-edu h3 { margin: 0 0 .6rem; font-size: .95rem; font-weight: 700; }
+.about-edu ul { margin: 0; padding: 0; list-style: none; }
+.about-edu li { margin-bottom: .7rem; font-size: .95rem; line-height: 1.4; }
+.about-edu li span { display: block; color: var(--muted); font-size: .9rem; }
 .about h2 { margin-bottom: .9rem; }
 .about-name { margin-bottom: .3rem; font-size: 1.06rem; font-weight: 700; }
 .about-role { margin: 0; color: var(--muted); font-size: .95rem; line-height: 1.5; }
@@ -75,7 +82,7 @@ h2 { font: clamp(2.5rem, 5.5vw, 4.1rem)/1.04 var(--serif); letter-spacing: -.052
 .about .body-copy a { text-decoration: underline; text-decoration-color: #8aa3b5; text-underline-offset: .2em; }
 .about .body-copy a:hover { text-decoration-color: currentColor; }
 .research-note { margin: 1.4rem 0 0; color: var(--muted); font-size: .9rem; }
-@media (max-width: 800px) { .about { grid-template-columns: minmax(0, 1fr); gap: 1.4rem; } .about-text { padding-top: 0; } }
+@media (max-width: 800px) { .about { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; gap: 1.4rem; } .about-head, .about-text, .about-edu { grid-column: auto; grid-row: auto; } .about-text { padding-top: 0; } }
 .research { background: #eff3f5; }
 .research-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 1.35rem; }
 .research-grid:not(:has(> [open])) { align-items: stretch; }
