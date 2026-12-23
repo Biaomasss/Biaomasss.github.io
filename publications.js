@@ -14,7 +14,8 @@ window.PUBLICATIONS = [
     "equal": true,
     "corresponding": true,
     "image": "assets/-f6ydRqryjwC.webp",
-    "imageKind": "Figure 1"
+    "imageKind": "Figure 1",
+    "animation": "lm-switch"
   },
   {
     "id": "RHpTSmoSYBkC",
@@ -67,7 +68,8 @@ window.PUBLICATIONS = [
     "equal": true,
     "corresponding": true,
     "image": "assets/_Qo2XoVZTnwC.webp",
-    "imageKind": "Figure 1a–d"
+    "imageKind": "Figure 1a–d",
+    "animation": "ga-dewetting"
   },
   {
     "id": "e5wmG9Sq2KIC",
@@ -163,7 +165,8 @@ window.PUBLICATIONS = [
     "order": 2,
     "highlight": "Shear printing embeds gallium into the paper fiber network to form conductive traces that resist erasure.",
     "image": "assets/ZeXyd9-uunAC.webp",
-    "imageKind": "Figure 1 · Selected panels"
+    "imageKind": "Figure 1 · Selected panels",
+    "animation": "shear-printing"
   },
   {
     "id": "hFOr9nPyWt4C",
@@ -192,7 +195,8 @@ window.PUBLICATIONS = [
     "doi": "10.1007/s42114-025-01344-8",
     "equal": true,
     "image": "assets/qUcmZB5y_30C.webp",
-    "imageKind": "Figure 1"
+    "imageKind": "Figure 1",
+    "animation": "lm-skeleton"
   },
   {
     "id": "IWHjjKOFINEC",
@@ -209,7 +213,8 @@ window.PUBLICATIONS = [
     "equal": true,
     "corresponding": true,
     "image": "assets/IWHjjKOFINEC.webp",
-    "imageKind": "Graphical abstract"
+    "imageKind": "Graphical abstract",
+    "animation": "lm-dna"
   },
   {
     "id": "M3ejUd6NZC8C",
@@ -319,7 +324,8 @@ window.PUBLICATIONS = [
     "doi": "10.1002/advs.202306129",
     "corresponding": true,
     "image": "assets/qxL8FJ1GzNcC.webp",
-    "imageKind": "Figure 1"
+    "imageKind": "Figure 1",
+    "animation": "gravitropism"
   },
   {
     "id": "7PzlFSSx8tAC",
@@ -398,7 +404,8 @@ window.PUBLICATIONS = [
     "equal": true,
     "corresponding": true,
     "image": "assets/YOwf2qJgpHMC.webp",
-    "imageKind": "Graphical abstract"
+    "imageKind": "Graphical abstract",
+    "animation": "ga-oxidation"
   },
   {
     "id": "dhFuZR0502QC",
@@ -462,7 +469,8 @@ window.PUBLICATIONS = [
     "equal": true,
     "corresponding": true,
     "image": "assets/L8Ckcad2t8MC.webp",
-    "imageKind": "Figure 1b–c"
+    "imageKind": "Figure 1b–c",
+    "animation": "magnetic-reprogramming"
   },
   {
     "id": "3fE2CSJIrl8C",

@@ -22,13 +22,19 @@ function link(paper) {
   return node;
 }
 
+function mechanismAnimation(paper) {
+  if (paper.animation === "mechano-ionic") return window.MechanoIonicAnimation;
+  return window.MechanismAnimations?.[paper.animation];
+}
+
 function figure(paper, className) {
   const node = element("figure", className);
-  if (paper.animation === "mechano-ionic" && window.MechanoIonicAnimation) {
+  const animation = mechanismAnimation(paper);
+  if (animation) {
     const button = element("button", "mi-thumb");
     button.type = "button";
     button.setAttribute("aria-label", `Enlarge the mechanism animation for ${paper.title}`);
-    window.MechanoIonicAnimation.mount(button);
+    animation.mount(button);
     button.addEventListener("click", () => openAnimation(paper));
     node.classList.add("mi");
     node.append(button);
@@ -152,7 +158,7 @@ function openAnimation(paper) {
   caption.hidden = false;
   caption.classList.add("mi-caption");
   if (!bigAnimation) {
-    bigAnimation = window.MechanoIonicAnimation.mount(stage, { big: true, onCaption: text => {
+    bigAnimation = mechanismAnimation(paper).mount(stage, { big: true, onCaption: text => {
       caption.style.opacity = 0;
       clearTimeout(caption.miTimer);
       caption.miTimer = setTimeout(() => { caption.textContent = text; caption.style.opacity = 1; }, 280);
