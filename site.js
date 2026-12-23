@@ -24,6 +24,16 @@ function link(paper) {
 
 function figure(paper, className) {
   const node = element("figure", className);
+  if (paper.animation === "mechano-ionic" && window.MechanoIonicAnimation) {
+    const button = element("button", "mi-thumb");
+    button.type = "button";
+    button.setAttribute("aria-label", `Enlarge the mechanism animation for ${paper.title}`);
+    window.MechanoIonicAnimation.mount(button);
+    button.addEventListener("click", () => openAnimation(paper));
+    node.classList.add("mi");
+    node.append(button);
+    return node;
+  }
   const img = element("img");
   img.src = paper.image;
   img.alt = paper.imageAlt || `${paper.imageKind} for ${paper.title}`;
@@ -129,6 +139,41 @@ if (typeof mediaDialog.showModal === "function") {
     });
   }
 }
+
+let bigAnimation = null;
+function openAnimation(paper) {
+  if (typeof mediaDialog.showModal !== "function") return;
+  const preview = mediaDialog.querySelector("img");
+  const stage = mediaDialog.querySelector(".mi-big");
+  const caption = mediaDialog.querySelector("figcaption");
+  preview.hidden = true;
+  stage.hidden = false;
+  mediaDialog.classList.add("mi");
+  caption.hidden = false;
+  caption.classList.add("mi-caption");
+  if (!bigAnimation) {
+    bigAnimation = window.MechanoIonicAnimation.mount(stage, { big: true, onCaption: text => {
+      caption.style.opacity = 0;
+      clearTimeout(caption.miTimer);
+      caption.miTimer = setTimeout(() => { caption.textContent = text; caption.style.opacity = 1; }, 280);
+    } });
+  }
+  bigAnimation.restart();
+  mediaDialog.setAttribute("aria-label", `Mechanism animation for ${paper.title}`);
+  mediaDialog.showModal();
+}
+mediaDialog.addEventListener("close", () => {
+  const preview = mediaDialog.querySelector("img");
+  const caption = mediaDialog.querySelector("figcaption");
+  preview.hidden = false;
+  mediaDialog.querySelector(".mi-big").hidden = true;
+  mediaDialog.classList.remove("mi");
+  caption.classList.remove("mi-caption");
+  caption.style.opacity = "";
+  clearTimeout(caption.miTimer);
+  mediaDialog.setAttribute("aria-label", "Image preview");
+  if (bigAnimation) { bigAnimation.stop(); bigAnimation = null; mediaDialog.querySelector(".mi-big").replaceChildren(); }
+});
 
 search.addEventListener("input", renderArchive);
 year.addEventListener("change", renderArchive);

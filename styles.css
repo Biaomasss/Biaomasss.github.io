@@ -223,3 +223,20 @@ h2 { font: clamp(2.5rem, 5.5vw, 4.1rem)/1.04 var(--serif); letter-spacing: -.052
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+/* Mechanism animation thumbnail (mechano-ionic skin, Nature Communications 2026) */
+.mi { --mi-bg: #fff; --mi-ink: #1b1e22; --mi-mute: #6b7280; --mi-line: #e4e6ea; --mi-gel: rgba(110,140,180,.10); --mi-gels: #9fb0c4; --mi-skin: #fbf0e6; --mi-epi: #efc0ae; --mi-skins: #e2a993; --mi-art: #e6a191; --mi-lumen: #c9483e; --mi-ecg: #2f63b5; --mi-pw: #e07b2e; --mi-cat: #d0574b; --mi-an: #3a63ad; --mi-sign: #fff; --mi-teth: #b9bec6; --mi-elec: #c3c8cf; }
+.mi-thumb { display: block; width: 100%; aspect-ratio: 3 / 2; padding: 0; background: #fff; border: 1px solid var(--line); border-radius: 5px; cursor: zoom-in; overflow: hidden; }
+.mi-thumb:hover { border-color: #9fb0c4; }
+.mi-thumb:focus-visible { outline: 3px solid #358f7f; outline-offset: 2px; }
+.mi-thumb svg { display: block; width: 100%; height: 100%; }
+.mi-thumb .mi-lbl { display: none; }
+.mi-lbl { font-size: 13px; fill: var(--mi-mute); }
+.mi-big svg { display: block; width: min(100%, 760px); height: auto; margin: auto; }
+.media-dialog.mi { width: min(92vw, 800px); }
+.media-dialog .mi-caption { min-height: 3.2em; max-width: 46rem; margin-inline: auto; transition: opacity .3s; }
+.media-dialog img[hidden] { display: none; }
+@media (max-width: 570px) {
+  .mi-big .mi-lbl:not(.le):not(.lp) { display: none; }
+  .mi-big .mi-lbl.le, .mi-big .mi-lbl.lp, .mi-big .mi-pat { font-size: 24px; }
+}

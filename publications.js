@@ -33,7 +33,8 @@ window.PUBLICATIONS = [
     "highlight": "A soft skin interface records the ECG and arterial pulse wave through a shared ionic pathway, preserving their relative timing.",
     "imageAlt": "Mechano-ionic sensing principle, synchronized waveform, wristband and monitoring interface",
     "image": "assets/RHpTSmoSYBkC.webp",
-    "imageKind": "Figure 4a–f"
+    "imageKind": "Figure 4a–f",
+    "animation": "mechano-ionic"
   },
   {
     "id": "orcid-212968562",
