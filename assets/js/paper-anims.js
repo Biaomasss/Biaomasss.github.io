@@ -632,7 +632,7 @@
           for (var j = 0; j < 30; j++) { var f = j / 30, px = lerp(nx0, nx1, f), py = lerp(ny0, ny1, f); c.fillStyle = 'rgba(90,100,112,.55)'; c.fillRect(px - 1, py - 4 + (j % 3), 2, 2); }
         }
         // waves
-        var ph = ((t - 5.2) * 0.55) % 1;
+        var ph = (Math.max(0, t - 4.8) * 0.55) % 1;
         c.save(); c.strokeStyle = 'rgba(58,99,173,.5)'; c.lineWidth = 1.2;
         for (var w = 0; w < 3; w++) { var q = (ph + w / 3) % 1; c.globalAlpha = B * (1 - q) * 0.8; c.beginPath(); c.arc(190, 86, 20 + q * 170, 0.35, 2.8); c.stroke(); }
         c.restore();
@@ -1404,9 +1404,9 @@
     c.setTransform(dpr * s, 0, 0, dpr * s, dpr * (w - W * s) / 2, dpr * (h - H * s) / 2);
     c.clearRect(-W, -H, 3 * W, 3 * H);
     v.S.small = !v.big && w < 330; v.S.fs = w < 520 ? Math.min(1.5, 470 / w) : 1;
-    c.save(); sc.draw(c, t, v.S, v.st); c.restore();
+    c.save(); try { sc.draw(c, t, v.S, v.st); } catch (e) { if (window.console) console.warn('paper animation', e); } c.restore();
     // soft fade at the loop seam
-    var a = reduce ? 0 : 1 - Math.min(1, t / 0.45, (sc.T - t) / 0.45);
+    var a = reduce ? 0 : clamp(1 - Math.min(t / 0.45, (sc.T - t) / 0.45), 0, 1);
     if (a > 0) { c.fillStyle = 'rgba(255,255,255,' + a + ')'; c.fillRect(-W, -H, 3 * W, 3 * H); }
   }
   function caption(v, t) {
@@ -1414,12 +1414,14 @@
     var cap = ''; v.sc.caps.forEach(function (p) { if (t >= p[0]) cap = p[1]; });
     if (cap !== v.cap) { v.cap = cap; v.onCaption(cap); }
   }
-  function frame(now) {
-    var any = false;
+  function frame() {
+    var any = false, now = performance.now();
     views.forEach(function (v) {
       if (!v.visible || v.stopped) return;
       any = true;
+      if (!(now >= v.start)) v.start = now; // never let elapsed time go negative
       var t = ((now - v.start) / 1000) % v.sc.T;
+      if (!(t >= 0)) t = 0;
       if (!v.big && now - (v.last || 0) < 32) return; // ~30 fps for thumbnails
       v.last = now; paint(v, t); caption(v, t);
     });
