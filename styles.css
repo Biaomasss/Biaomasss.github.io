@@ -144,7 +144,6 @@ h2 { font: clamp(2.5rem, 5.5vw, 4.1rem)/1.04 var(--serif); letter-spacing: -.052
 .research-papers li { padding: .65rem 0; }
 .research-papers .publication-media { float: right; width: min(33%, 145px); margin: 0 0 .5rem .8rem; }
 .research-papers li::after { content: ""; display: block; clear: both; }
-.paper-summary { color: var(--muted); font-size: .88rem; }
 .publication-media img { aspect-ratio: 3 / 2; object-fit: contain; background: #fff; }
 #all-publications { margin-top: 0; }
 .feature .authors { margin: .65rem 0 0; font-size: .79rem; }

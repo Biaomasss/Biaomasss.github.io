@@ -80,8 +80,6 @@ function archiveRow(paper) {
   const text = element("div");
   const venue = [paper.venue || paper.journal, paper.year].filter(Boolean).join(" · ");
   text.append(title, authors(paper), element("p", "venue", venue));
-  const summary = window.PAPER_SUMMARIES?.[paper.doi?.toLowerCase()] || paper.highlight;
-  if (summary) text.append(element("p", "paper-summary", summary));
   row.append(paper.image ? figure(paper, "publication-media") : element("span", "year-only", String(paper.year || "")), text);
   return row;
 }
